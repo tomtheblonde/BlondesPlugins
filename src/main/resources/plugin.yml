@@ -1,0 +1,6 @@
+name: PluginIdeas
+version: '${project.version}'
+main: pluginideas.pluginideas.PluginIdeas
+api-version: 1.19
+authors: [ Blonde ]
+description: Minecraft Paper server with custom plugins
