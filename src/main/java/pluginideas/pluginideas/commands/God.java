@@ -13,6 +13,8 @@ import pluginideas.pluginideas.PluginIdeas;
 public class God implements CommandExecutor, Listener {
     private Player _player;
     private PluginIdeas _plugin;
+    private boolean _enabled = false;
+
     public God(
             PluginIdeas plugin
     ) {
@@ -28,6 +30,9 @@ public class God implements CommandExecutor, Listener {
         _player = (Player) sender;
         Bukkit.getPluginManager().registerEvents(this, _plugin);
 
+        boolean toggle = !_enabled;
+        _enabled = toggle;
+
         return true;
     }
 
@@ -38,7 +43,7 @@ public class God implements CommandExecutor, Listener {
             Player player = (Player) event.getEntity();
             if (player.getPlayer() == _player.getPlayer())
             {
-                event.setCancelled(true);
+                event.setCancelled(_enabled);
             }
         }
     }
