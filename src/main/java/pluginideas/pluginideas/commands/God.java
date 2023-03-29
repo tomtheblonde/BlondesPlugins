@@ -1,29 +1,46 @@
 package pluginideas.pluginideas.commands;
 
+import org.bukkit.Bukkit;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
+import org.bukkit.event.EventHandler;
+import org.bukkit.event.Listener;
+import org.bukkit.event.entity.EntityDamageEvent;
+import pluginideas.pluginideas.PluginIdeas;
 
-public class God implements CommandExecutor {
+public class God implements CommandExecutor, Listener {
+    private Player _player;
+    private PluginIdeas _plugin;
+    public God(
+            PluginIdeas plugin
+    ) {
+        _plugin = plugin;
+    }
+
     @Override
     public boolean onCommand(CommandSender sender, Command command, String label, String[] args) {
         if (!(sender instanceof Player)) {
             sender.sendMessage("Only players can run this command");
             return true;
         }
-        Player player = (Player) sender;
 
-        if (player.isOp()) {
-            player.setOp(false);
-            player.sendMessage("God mode disabled");
-        }
-
-        else {
-            player.setOp(true);
-            player.sendMessage("God mode enabled");
-        }
+        Bukkit.getPluginManager().registerEvents(this, _plugin);
 
         return true;
+    }
+
+    @EventHandler
+    public void onEntityDamage(EntityDamageEvent event) {
+
+        if (event.getEntity() instanceof Player)
+        {
+            Player player = (Player) event.getEntity();
+            if (player == _player)
+            {
+                event.setCancelled(true);
+            }
+        }
     }
 }

@@ -10,10 +10,8 @@ public final class PluginIdeas extends JavaPlugin {
     @Override
     public void onEnable() {
         // Plugin startup logic
-        //new MobSpawnEvent(this);
-        Bukkit.getLogger().info("TOMTHEBLONDE");
 
-        getCommand("god").setExecutor(new God());
+        getCommand("god").setExecutor(new God(this));
         getCommand("disablePlacingBlocks").setExecutor(new DisablePlacingBlocks(this));
     }
 
