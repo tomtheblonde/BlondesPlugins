@@ -25,7 +25,7 @@ public class God implements CommandExecutor, Listener {
             sender.sendMessage("Only players can run this command");
             return true;
         }
-
+        _player = (Player) sender;
         Bukkit.getPluginManager().registerEvents(this, _plugin);
 
         return true;
@@ -33,11 +33,10 @@ public class God implements CommandExecutor, Listener {
 
     @EventHandler
     public void onEntityDamage(EntityDamageEvent event) {
-
         if (event.getEntity() instanceof Player)
         {
             Player player = (Player) event.getEntity();
-            if (player == _player)
+            if (player.getPlayer() == _player.getPlayer())
             {
                 event.setCancelled(true);
             }
