@@ -2,21 +2,25 @@ package pluginideas.pluginideas;
 
 import org.bukkit.Bukkit;
 import org.bukkit.plugin.java.JavaPlugin;
-import pluginideas.pluginideas.handlers.MobSpawnEvent;
+import pluginideas.pluginideas.commands.DisablePlacingBlocks;
+import pluginideas.pluginideas.commands.God;
 
 public final class PluginIdeas extends JavaPlugin {
 
     @Override
     public void onEnable() {
         // Plugin startup logic
-        Bukkit.getLogger().info("Hello world!");
-         new MobSpawnEvent(this);
+        //new MobSpawnEvent(this);
+        Bukkit.getLogger().info("TOMTHEBLONDE");
+
+        getCommand("god").setExecutor(new God());
+        getCommand("disablePlacingBlocks").setExecutor(new DisablePlacingBlocks(this));
     }
 
     @Override
     public void onDisable() {
         // Plugin shutdown logic
 
-        Bukkit.getLogger().info("Shutting down");
+        Bukkit.getLogger().info("Server is shutting down");
     }
 }

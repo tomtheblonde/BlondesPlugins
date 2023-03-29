@@ -4,3 +4,15 @@ main: pluginideas.pluginideas.PluginIdeas
 api-version: 1.19
 authors: [ Blonde ]
 description: Minecraft Paper server with custom plugins
+commands:
+  god:
+    description: Make the command sender unable to die
+    usage: /god
+    permission: god
+    permission-message: You do not have permission to use this command.
+
+  disablePlacingBlocks:
+    description: Make every player unable to place blocks (except torches, ender eyes, water etc)
+    usage: /startNoPlacingBlocks
+    permission: god
+    permission-message: You do not have permission to use this command.
