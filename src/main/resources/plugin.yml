@@ -5,14 +5,20 @@ api-version: 1.19
 authors: [ Blonde ]
 description: Minecraft Paper server with custom plugins
 commands:
+  disablePlacingBlocks:
+    description: Make every player unable to place blocks (except torches, ender eyes, water etc)
+    usage: /startNoPlacingBlocks
+    permission: god
+    permission-message: You do not have permission to use this command.
+
   god:
     description: Make the command sender unable to die
     usage: /god
     permission: god
     permission-message: You do not have permission to use this command.
 
-  disablePlacingBlocks:
-    description: Make every player unable to place blocks (except torches, ender eyes, water etc)
-    usage: /startNoPlacingBlocks
+  spawnRandomMobs:
+    description: Spawn a random mob on the command sender every minute.
+    usage: /spawnRandomMobs
     permission: god
     permission-message: You do not have permission to use this command.

@@ -2,8 +2,8 @@ package pluginideas.pluginideas;
 
 import org.bukkit.Bukkit;
 import org.bukkit.plugin.java.JavaPlugin;
-import pluginideas.pluginideas.commands.DisablePlacingBlocks;
 import pluginideas.pluginideas.commands.God;
+import pluginideas.pluginideas.commands.SpawnRandomMobs;
 
 public final class PluginIdeas extends JavaPlugin {
 
@@ -11,8 +11,10 @@ public final class PluginIdeas extends JavaPlugin {
     public void onEnable() {
         // Plugin startup logic
 
+        //getCommand("disablePlacingBlocks").setExecutor(new DisablePlacingBlocks(this));
         getCommand("god").setExecutor(new God(this));
-        getCommand("disablePlacingBlocks").setExecutor(new DisablePlacingBlocks(this));
+        getCommand("spawnRandomMobs").setExecutor(new SpawnRandomMobs(this));
+
     }
 
     @Override

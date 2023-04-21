@@ -15,9 +15,7 @@ public class God implements CommandExecutor, Listener {
     private PluginIdeas _plugin;
     private boolean _enabled = false;
 
-    public God(
-            PluginIdeas plugin
-    ) {
+    public God(PluginIdeas plugin) {
         _plugin = plugin;
     }
 
